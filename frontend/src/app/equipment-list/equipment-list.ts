@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Equipment } from '../models/equipment';
 import { EquipmentCard } from '../equipment-card/equipment-card';
 
@@ -7,8 +7,7 @@ imports: [EquipmentCard],
 selector: 'app-equipment-list',
 styleUrl: './equipment-list.css',
 templateUrl: './equipment-list.html',
-})
-export class EquipmentList {
+})export class EquipmentList {
 title = 'อุปกรณ์ทั้งหมด';
 
 equipments: Equipment[] = [
@@ -26,15 +25,33 @@ equipments: Equipment[] = [
 
 keyword = '';
 
+cart = signal<Equipment[]>([]);
+cartCount = computed(() => this.cart().length);
+
 get filtered(): Equipment[] {
 const text = this.keyword.trim().toLowerCase();
 return this.equipments.filter((item) =>
 item.name.toLowerCase().includes(text));
-}get availableCount(): number {
+}
+
+get availableCount(): number {
 return this.equipments.filter((item) => item.status ===
 'available').length;
 }
+
+isInCart(item: Equipment): boolean {return this.cart().some((e) => e.id === item.id);
+}
+
 onAdd(item: Equipment): void {
-console.log('เพิ่มในรายการยืม:', item.name);
+if (this.isInCart(item)) return;
+this.cart.update((list) => [...list, item]);
+}
+
+remove(item: Equipment): void {
+this.cart.update((list) => list.filter((e) => e.id !== item.id));
+}
+
+clear(): void {
+this.cart.set([]);
 }
 }
