@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Equipment } from '../models/equipment';
+import { EquipmentCard } from '../equipment-card/equipment-card';
 
 @Component({
-imports: [],
+imports: [EquipmentCard],
 selector: 'app-equipment-list',
 styleUrl: './equipment-list.css',
 templateUrl: './equipment-list.html',
@@ -22,19 +23,15 @@ equipments: Equipment[] = [
 'borrowed' },
 { id: 6, name: 'โน้ตบุ๊ก', category: 'คอมพิวเตอร์', status: 'available' },
 ];
+
 keyword = '';
 
 get filtered(): Equipment[] {
 const text = this.keyword.trim().toLowerCase();
 return this.equipments.filter((item) =>
 item.name.toLowerCase().includes(text));
-}
-get availableCount(): number {
+}get availableCount(): number {
 return this.equipments.filter((item) => item.status ===
 'available').length;
 }
-toggle(item: Equipment): void {
-item.status = item.status === 'available' ? 'borrowed' :
-'available';
 }
-} 
