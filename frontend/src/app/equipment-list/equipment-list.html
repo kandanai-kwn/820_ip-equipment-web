@@ -20,6 +20,7 @@ equipments.length }}</span>
 
 <aside class="cart">
 <h2>รายการที่จะยืม ({{ cartCount() }})</h2>
+<p class="date">วันที่ขอยืม: {{ today | date: 'd MMMM y' }}</p>
 @for (item of cart(); track item.id) {
 <div class="cart-item">
 <span>{{ item.name }}</span>

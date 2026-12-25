@@ -1,9 +1,12 @@
 import { Component, input, output } from '@angular/core';
+import { UpperCasePipe } from '@angular/common';
 import { Equipment } from '../models/equipment';
+import { StatusLabelPipe } from '../pipes/status-label-pipe';
 
 @Component({
-imports: [],
-selector: 'app-equipment-card',styleUrl: './equipment-card.css',
+imports: [UpperCasePipe, StatusLabelPipe],
+selector: 'app-equipment-card',
+styleUrl: './equipment-card.css',
 templateUrl: './equipment-card.html',
 })
 export class EquipmentCard {
